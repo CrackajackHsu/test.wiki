@@ -1,0 +1,147 @@
+### Module
+ACCESS -> ADAPTER(MODE:DATA)
+
+### Protocal
+1. [Connect]
+- - Request 
+```
+{
+    "name":"ACCESS_NAME",
+    "callback_url":"URL", 
+    "device":[
+        {
+            "type":"TYPEA",
+            "name":"NAMEA"
+        },
+        {
+            "type":"TYPEB",
+            "name":"NAMEB"
+        }
+    ]
+}
+```
+
+- - Response
+```
+{
+    "result":"OK",
+    "status":200
+}
+```
+
+2. [Data submit]
+- - Request
+```
+{
+    "device":[
+        {
+            "id":1,
+            "value":"xxxx"
+            "time":"YYYY-MM-DDThh:mm:ss.mmm"
+        }
+    ]
+}
+```
+
+- - Response
+```
+{
+    "result":"OK",
+    "status":200
+}
+```
+
+3.  [Execute result]
+- - Request e.g.
+```
+{
+    "device":
+    {
+        "id":1,
+        "result":"OK"
+        "errcode":0,
+        "option":{"value":0,"info":"xxxxxx"},
+        "time":"YYYY-MM-DDThh:mm:ss.mmm"
+    }
+}
+```
+
+- - Response e.g.
+```
+{
+    "result":"OK",
+    "status":200
+}
+```
+
+### Module
+ADAPTER -> ACCESS(MODE:EVENT)
+
+### Protocal
+1. [Connected]
+- - Request
+```
+{
+    "name":"ADAPER_NAME",
+    "adapter_key":"KEY",
+    "device":[
+        {
+            "id":1
+            "type":"TYPEA",
+            "local_name":"NAMEA1",
+            "alias_name":"NAMEA2",
+            "last_value":"111"
+        },
+        {
+            "id":2
+            "type":"TYPEB",
+            "local_name":"NAMEB1",
+            "alias_name":"NAMEB2",
+            "last_value":"222"
+        }
+    ]
+}
+```
+- - Response
+```
+{
+    "result":"OK",
+    "status":200
+}
+```
+
+2. [Event Push]
+- - Request
+```
+{
+    "device":
+        {
+            "id":1,
+            "option":{"value":0,"info":"xxxxxx"},
+            "noblock":false
+        }
+    ]
+}
+```
+- - Response(BLOCK)
+```
+{
+    "result":"OK",
+    "status":200,
+    "device":
+    {
+        "id":1,
+        "result":"OK"
+        "errcode":0,
+        "option":{"value":0,"info":"xxxxxx"},
+        "time":"YYYY-MM-DDThh:mm:ss.mmm"
+    }
+}
+```
+- - Response(NOBLOCK)
+```
+{
+    "result":"OK",
+    "status":200
+}
+```
