@@ -1,8 +1,8 @@
 ### Module
 ACCESS -> ADAPTER(MODE:DATA)
 
-### Protocal
-1. [Connect]
+### Protocol (HTTP 1.1)
+1. [Connect] GET
 - - Request 
 ```
 {
@@ -29,8 +29,8 @@ ACCESS -> ADAPTER(MODE:DATA)
 }
 ```
 
-2. [Data submit]
-- - Request
+2. [Data submit] POST
+- - Request 
 ```
 {
     "device":[
@@ -51,7 +51,7 @@ ACCESS -> ADAPTER(MODE:DATA)
 }
 ```
 
-3.  [Execute result]
+3.  [Execute result] POST
 - - Request e.g.
 ```
 {
@@ -78,7 +78,7 @@ ACCESS -> ADAPTER(MODE:DATA)
 ADAPTER -> ACCESS(MODE:EVENT)
 
 ### Protocal
-1. [Connected]
+1. [Connected] [PUT]
 - - Request
 ```
 {
@@ -110,7 +110,7 @@ ADAPTER -> ACCESS(MODE:EVENT)
 }
 ```
 
-2. [Event Push]
+2. [Event Push] POST
 - - Request
 ```
 {
