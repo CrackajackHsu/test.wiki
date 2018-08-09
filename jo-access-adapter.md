@@ -3,8 +3,8 @@
 Device <-> Access (HTTP Client) -> Adapter (HTTP Server) - Service
            Access (HTTP Server) <- Adapter (HTTP Client)
 ```
-### Module
-ACCESS -> ADAPTER(MODE:DATA)
+### Role
+ACCESS -> ADAPTER
 
 ### Protocol (HTTP 1.1)
 1. [Connect] GET
@@ -79,7 +79,7 @@ ACCESS -> ADAPTER(MODE:DATA)
 }
 ```
 
-### Module
+### Role
 ADAPTER -> ACCESS(MODE:EVENT)
 
 ### Protocal
