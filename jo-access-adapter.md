@@ -1,3 +1,8 @@
+### Data Stream
+
+Device <-> Access (HTTP Client) -> Adapter (HTTP Server) - Service
+           Access (HTTP Server) <- Adapter (HTTP Client)
+
 ### Module
 ACCESS -> ADAPTER(MODE:DATA)
 
