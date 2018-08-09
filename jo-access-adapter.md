@@ -88,7 +88,8 @@ ADAPTER -> ACCESS(MODE:EVENT)
 ```
 {
     "name":"ADAPER_NAME",
-    "adapter_key":"KEY",
+    "service":"SERVICE_NAME",
+    "service_key":"KEY",
     "device":[
         {
             "id":1
