@@ -67,6 +67,7 @@ Access(Client) -> Adapter(Server)
 - - Request 
 ```
 {
+    "type":"CONNECT",
     "name":"ACCESS_NAME",
     "callback_url":"URL", 
     "device":[
@@ -85,6 +86,7 @@ Access(Client) -> Adapter(Server)
 - - Response
 ```
 {
+    "type":"CONNECT",
     "result":"OK",
     "status":200
 }
@@ -94,6 +96,7 @@ Access(Client) -> Adapter(Server)
 - - Request 
 ```
 {
+    "type":"PUBLISH",
     "device":[
         {
             "id":1,
@@ -107,6 +110,7 @@ Access(Client) -> Adapter(Server)
 - - Response
 ```
 {
+    "type":"PUBLISH",
     "result":"OK",
     "status":200
 }
@@ -116,6 +120,7 @@ Access(Client) -> Adapter(Server)
 - - Request e.g.
 ```
 {
+    "type":"EXECUTE",
     "device":
     {
         "id":1,
@@ -130,6 +135,7 @@ Access(Client) -> Adapter(Server)
 - - Response e.g.
 ```
 {
+    "type":"EXECUTE",
     "result":"OK",
     "status":200
 }
@@ -143,6 +149,7 @@ Adapter(Client) -> Access(Server)
 - - Request
 ```
 {
+    "type":"CONNACK",
     "name":"<ADAPER_NAME>",
     "service":"<SERVICE_NAME>",
     "service_key":"<KEY>",
@@ -167,15 +174,17 @@ Adapter(Client) -> Access(Server)
 - - Response
 ```
 {
+    "type":"CONNACK",
     "result":"OK",
     "status":200
 }
 ```
 
-2. [Event Push] POST
+2. [EVTPUSH] POST
 - - Request
 ```
 {
+    "type":"EVTPUSH",
     "device":
         {
             "id":1,
@@ -188,6 +197,7 @@ Adapter(Client) -> Access(Server)
 - - Response(BLOCK)
 ```
 {
+    "type":"EVTPUSH",
     "result":"OK",
     "status":200,
     "device":
