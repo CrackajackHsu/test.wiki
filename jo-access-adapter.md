@@ -60,10 +60,10 @@
 
 ```
 ### Role
-ACCESS -> ADAPTER
+Access(Client) -> Adapter(Server)
 
-### Protocol (HTTP 1.1)
-1. [Connect] GET
+### Protocol
+1. [CONNECT] GET
 - - Request 
 ```
 {
@@ -90,7 +90,7 @@ ACCESS -> ADAPTER
 }
 ```
 
-2. [Data submit] POST
+2. [PUBLISH] POST
 - - Request 
 ```
 {
@@ -112,7 +112,7 @@ ACCESS -> ADAPTER
 }
 ```
 
-3.  [Execute result] POST
+3.  [EXECUTE] PUT
 - - Request e.g.
 ```
 {
@@ -136,30 +136,30 @@ ACCESS -> ADAPTER
 ```
 
 ### Role
-ADAPTER -> ACCESS(MODE:EVENT)
+Adapter(Client) -> Access(Server)
 
 ### Protocal
-1. [Connected] [PUT]
+1. [CONNACK] [PUT]
 - - Request
 ```
 {
-    "name":"ADAPER_NAME",
-    "service":"SERVICE_NAME",
-    "service_key":"KEY",
+    "name":"<ADAPER_NAME>",
+    "service":"<SERVICE_NAME>",
+    "service_key":"<KEY>",
     "device":[
         {
             "id":1
-            "type":"TYPEA",
-            "local_name":"NAMEA1",
-            "alias_name":"NAMEA2",
-            "last_value":"111"
+            "type":"<TYPEA>",
+            "local_name":"<NAMEA1>",
+            "alias_name":"<NAMEA2>",
+            "last_value":"<111>"
         },
         {
             "id":2
-            "type":"TYPEB",
-            "local_name":"NAMEB1",
-            "alias_name":"NAMEB2",
-            "last_value":"222"
+            "type":"<TYPEB>",
+            "local_name":"<NAMEB1>",
+            "alias_name":"<NAMEB2>",
+            "last_value":"<222>"
         }
     ]
 }
@@ -179,7 +179,7 @@ ADAPTER -> ACCESS(MODE:EVENT)
     "device":
         {
             "id":1,
-            "option":{"value":0,"info":"xxxxxx"},
+            "option":{"value":0,"info":"<xxxxxx>"},
             "noblock":false
         }
     ]
@@ -195,8 +195,8 @@ ADAPTER -> ACCESS(MODE:EVENT)
         "id":1,
         "result":"OK"
         "errcode":0,
-        "option":{"value":0,"info":"xxxxxx"},
-        "time":"YYYY-MM-DDThh:mm:ss.mmm"
+        "option":{"value":0,"info":"<xxxxxx>"},
+        "time":"<YYYY-MM-DDThh:mm:ss.mmm>"
     }
 }
 ```
