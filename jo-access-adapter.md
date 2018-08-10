@@ -68,8 +68,8 @@ Access(Client) -> Adapter(Server)
 ```
 {
     "type":"CONNECT",
-    "name":"ACCESS_NAME",
-    "callback_url":"URL", 
+    "name":"Access001",
+    "callback_url":"http://127.0.0.1:5000/callback", 
     "device":[
         {
             "type":"TYPEA",
