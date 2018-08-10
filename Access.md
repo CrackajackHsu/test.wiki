@@ -18,8 +18,15 @@
 +----------+  +----------+  +----------+  +----------+
 ```
 
-### Item
-- Request Only on Change
+### Access BroadCast
 ```
-{"T":"DHT11", "data":{"temp":32.3,"humi":50}}
+{"T":"HeartBest"}
+{"T":"TestSensor"}
+{"T":"TestModule"}
+```
+
+- BroadCast Response
+```
+{"T":"TestSensor", "data":{"item":0}}
+{"T":"TestModule"}
 ```
