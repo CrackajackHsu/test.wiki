@@ -72,10 +72,12 @@ Access(Client) -> Adapter(Server)
     "callback_url":"http://127.0.0.1:5000/callback", 
     "device":[
         {
+            "id":1,
             "type":"TYPEA",
             "name":"NAMEA"
         },
         {
+            "id":2,
             "type":"TYPEB",
             "name":"NAMEB"
         }
@@ -100,7 +102,7 @@ Access(Client) -> Adapter(Server)
     "device":[
         {
             "id":1,
-            "value":"xxxx"
+            "data":"xxxx"
             "time":"YYYY-MM-DDThh:mm:ss.mmm"
         }
     ]
@@ -116,17 +118,18 @@ Access(Client) -> Adapter(Server)
 }
 ```
 
-3.  [EXECUTE] PUT
+3.  [CONTROLACK] PUT
 - - Request e.g.
 ```
 {
-    "type":"EXECUTE",
+    "type":"CONTROLACK",
     "device":
     {
         "id":1,
         "result":"OK"
         "errcode":0,
-        "option":{"value":0,"info":"xxxxxx"},
+        "option":0,
+        "data":1,
         "time":"YYYY-MM-DDThh:mm:ss.mmm"
     }
 }
@@ -157,15 +160,13 @@ Adapter(Client) -> Access(Server)
         {
             "id":1
             "type":"<TYPEA>",
-            "local_name":"<NAMEA1>",
-            "alias_name":"<NAMEA2>",
+            "alias":"<ALIASA>",
             "last_value":"<111>"
         },
         {
             "id":2
             "type":"<TYPEB>",
-            "local_name":"<NAMEB1>",
-            "alias_name":"<NAMEB2>",
+            "alias":"<ALIASB>",
             "last_value":"<222>"
         }
     ]
@@ -180,15 +181,16 @@ Adapter(Client) -> Access(Server)
 }
 ```
 
-2. [EVTPUSH] POST
+2. [CONTROL] POST
 - - Request
 ```
 {
-    "type":"EVTPUSH",
+    "type":"CONTROL",
     "device":
         {
             "id":1,
-            "option":{"value":0,"info":"<xxxxxx>"},
+            "option":0,
+            "data":1,
             "noblock":false
         }
     ]
@@ -197,7 +199,7 @@ Adapter(Client) -> Access(Server)
 - - Response(BLOCK)
 ```
 {
-    "type":"EVTPUSH",
+    "type":"CONTROL",
     "result":"OK",
     "status":200,
     "device":
@@ -205,7 +207,8 @@ Adapter(Client) -> Access(Server)
         "id":1,
         "result":"OK"
         "errcode":0,
-        "option":{"value":0,"info":"<xxxxxx>"},
+        "option":0,
+        "data":1,
         "time":"<YYYY-MM-DDThh:mm:ss.mmm>"
     }
 }
@@ -213,6 +216,7 @@ Adapter(Client) -> Access(Server)
 - - Response(NOBLOCK)
 ```
 {
+    "type":"CONTROL",
     "result":"OK",
     "status":200
 }
