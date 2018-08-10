@@ -63,7 +63,7 @@
 Access(Client) -> Adapter(Server)
 
 ### Protocol
-1. [CONNECT] GET
+1. [CONNECT]
 - - Request 
 ```
 {
@@ -94,7 +94,7 @@ Access(Client) -> Adapter(Server)
 }
 ```
 
-2. [PUBLISH] POST
+2. [PUBLISH]
 - - Request 
 ```
 {
@@ -118,7 +118,7 @@ Access(Client) -> Adapter(Server)
 }
 ```
 
-3.  [CONTROLACK] PUT
+3.  [CONTROLACK]
 - - Request e.g.
 ```
 {
@@ -148,7 +148,7 @@ Access(Client) -> Adapter(Server)
 Adapter(Client) -> Access(Server)
 
 ### Protocal
-1. [CONNACK] [PUT]
+1. [CONNACK]
 - - Request
 ```
 {
@@ -181,7 +181,7 @@ Adapter(Client) -> Access(Server)
 }
 ```
 
-2. [CONTROL] POST
+2. [CONTROL]
 - - Request
 ```
 {
