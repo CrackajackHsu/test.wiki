@@ -40,20 +40,25 @@ or
 {"FROM":"TestModule", "data":{"item":"<value>"}}
 ```
 
-|Slave|IOType|Item|DataType|Format|
+### INPUT Module
+|Slave|Item|DataType|Format|
+|:---|:---|:---|:---|
+|TestNum|value|INT|UINT32|
+|TIME|value|DATE|ISO8601|
+|CPUTEMP|value|DOUBLE|%0.2f|
+|DHT11|temperature|INT|0 to 50 degrees Celsius with +-2 degrees accuracy|
+|DHT11|humidity|INT|20 to 80% with 5% accuracy|
+
+### OUTPUT Module
+|Slave|Item|DataType|Sync|
 |:---|:---|:---|:---|:---|
-|TestNum|OUT|value|INT|UINT32|
-|TIME|OUT|value|DATE|ISO8601|
-|CPUTEMP|OUT|value|DOUBLE|%0.2f|
-|DHT11|OUT|temperature|INT|0 to 50 degrees Celsius with +-2 degrees accuracy|
-|DHT11|OUT|humidity|INT|20 to 80% with 5% accuracy|
-|BUZZER|IN|data|ARRAY||
-|DIGITAL|IN|value|STRING|"X.X.X.X."|
+|BUZZER|data|OBJECT|async|
+|DIGITAL|value|STRING|sync|
 
 - BUZZER e.g.
 ```
 {
-   "serial":[
+   "data":[
       {
          "pos":0,
          "delay":10,
@@ -66,4 +71,9 @@ or
       }
    ]
 }
+```
+
+- DIGITAL e.g.
+```
+{data:"8.8.8.8."}
 ```
