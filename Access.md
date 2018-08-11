@@ -43,7 +43,6 @@ or
 ### INPUT Module
 |Slave|Item|DataType|Format|
 |:---|:---|:---|:---|
-|TEST|value|STRING|-|
 |TIME|value|DATE|ISO8601|
 |CPUTEMP|value|DOUBLE|%0.2f|
 |DHT11|temperature|INT|0 to 50 degrees Celsius with +-2 degrees accuracy|
@@ -52,6 +51,7 @@ or
 ### OUTPUT Module
 |Slave|Item|DataType|Sync|
 |:---|:---|:---|:---|
+|TEST|value|STRING|-|
 |BUZZER|data|OBJECT|async|
 |DIGITAL|value|STRING|sync|
 
