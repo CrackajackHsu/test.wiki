@@ -48,3 +48,4 @@ or
 |DHT11|temperature|INT|0 to 50 degrees Celsius with +-2 degrees accuracy|
 |DHT11|humidity|INT|20 to 80% with 5% accuracy|
 |BUZZER|data|OBJECT|{data:[{"delay":10,"ferq":0},{"delay":100,"ferq":440}]|
+|DIGITAL|value|STRING|"X.X.X.X."|
