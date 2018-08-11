@@ -42,5 +42,5 @@ or
 |:---|:---|:---|:---|
 |TestNum|value|INT|UINT32|
 |TestTime|value|DATE|ISO8601|
-|DHT11|temperature|DATE|0 to 50 degrees Celsius with +-2 degrees accuracy|
-|DHT11|humidity|DATE|20 to 80% with 5% accuracy|
+|DHT11|temperature|INT|0 to 50 degrees Celsius with +-2 degrees accuracy|
+|DHT11|humidity|INT|20 to 80% with 5% accuracy|
