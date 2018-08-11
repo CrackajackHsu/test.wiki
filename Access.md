@@ -30,14 +30,14 @@ or
 
 - To Slave Handler
 ```
-{"SLAVE":"TestSensor"}
-{"SLAVE":"TestModule"}
+{"SLAVE":"TestSensor", "data":{}}
+{"SLAVE":"TestModule", "data":{}}
 ```
 
 - Response
 ```
-{“FROM”:“TestSensor”, "data":{"item":"<value>"}}
-{"FROM":"TestModule", "data":{"item":"<value>"}}
+{“SLAVE”:“TestSensor”, "data":{}}
+{"SLAVE":"TestModule", "data":{}}
 ```
 
 ### INPUT Module
