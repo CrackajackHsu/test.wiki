@@ -21,23 +21,48 @@
 +----------+  +----------+  +----------+  +----------+
 ```
 
-- BroadCast
+- Request e.g.
 ```
-{"SLAVE":null}
-or
-{"SLAVE":""}
-```
-
-- To Slave Handler
-```
-{"SLAVE":"TestSensor", "data":{}}
-{"SLAVE":"TestModule", "data":{}}
+{"SLAVE":Test, "EVENT":"poll"}
+{"SLAVE":"Test", "EVENT":"connect", "data":{}}
+{"SLAVE":"Test", "EVENT":"publish", "data":{}}
+{"SLAVE":"Test", "EVENT":"receipt", "data":{}}
 ```
 
-- Response
+- Response e.g.
 ```
-{“SLAVE”:“TestSensor”, "data":{}}
-{"SLAVE":"TestModule", "data":{}}
+{
+   "EVENT":"connect",
+   "Version":"v0.01",
+   "errcode":0,
+   "result":"OK",
+   "listen_ip":"xxx.xxx.xxx.xxx",
+   "listen_port":65535
+}
+
+{
+   "EVENT":"poll",
+   "errcode":0,
+   "result":"OK"
+}
+
+{
+   "EVENT":"publish",
+   "errcode":0,
+   "result":"OK"
+}
+
+{
+   "EVENT":"receipt",
+   "errcode":0,
+   "result":"OK"
+}
+
+{
+   "EVENT":"publish",
+   "errcode":0,
+   "result":"OK"
+}
 ```
 
 ### INPUT Module
