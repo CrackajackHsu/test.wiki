@@ -18,15 +18,21 @@
 +----------+  +----------+  +----------+  +----------+
 ```
 
-### Access BroadCast
+- BroadCast
 ```
-{"T":"HeartBest"}
-{"T":"TestSensor"}
-{"T":"TestModule"}
+{"SLAVE":null}
+or
+{"SLAVE":""}
 ```
 
-- BroadCast Response
+- To Slave Handler
 ```
-{"T":"TestSensor", "data":{"item":0}}
-{"T":"TestModule"}
+{"SLAVE":"TestSensor"}
+{"SLAVE":"TestModule"}
+```
+
+- Response
+```
+{“FROM”:“TestSensor”, "data":{"item":"<value>"}}
+{"FROM":"TestModule", "data":{"item":"<value>"}}
 ```
